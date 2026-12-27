@@ -110,3 +110,14 @@
   .dashboard-shell .study-editor { padding: 20px 16px !important; -webkit-overflow-scrolling: touch; }
 }
 
+@media (max-width: 760px) {
+  .dashboard-shell .dashboard-header { display:grid!important; grid-template-columns:minmax(0,1fr) 36px 36px; padding:12px!important; gap:10px!important; border-radius:22px!important; }
+  .dashboard-header .study-header-title { min-width:0; gap:8px; }
+  .dashboard-shell .dashboard-header h1 { font-size:17px!important; line-height:1.25; text-align:left; }
+  .dashboard-header .study-sidebar-open { width:34px; height:36px; border-radius:11px; }
+  .dashboard-header > div:last-child { display:contents!important; }
+  .dashboard-header .study-theme-switch { grid-column:2; grid-row:1; width:36px!important; height:36px!important; padding:0!important; min-width:0; }
+  .dashboard-header > div:last-child > img { grid-column:3; grid-row:1; width:36px!important; height:36px!important; }
+  .dashboard-header > div:last-child > div { grid-column:1/-1; grid-row:2; width:100%!important; min-width:0; }
+  .dashboard-header .study-date { display:none; }
+}
