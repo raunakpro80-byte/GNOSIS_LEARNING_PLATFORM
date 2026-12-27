@@ -1,6 +1,9 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "installCommand": "npx --yes pnpm@11.25.0 install --frozen-lockfile",
-  "buildCommand": "npm run build"
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/Gnosis", "destination": "/", "permanent": false },
+    { "source": "/Gnosis/:path*", "destination": "/:path*", "permanent": false }
+  ]
 }

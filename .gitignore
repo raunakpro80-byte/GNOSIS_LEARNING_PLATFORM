@@ -1,16 +1,32 @@
+# Dependencies
 node_modules/
-.next/
-.next-dev/
-.pnpm-store/
-.env*
+/.pnp
+.pnp.js
+
+# Production Build Output
+dist/
+public/pdfjs/
+dist-ssr/
+*.local
+
+# Environment variables & credentials
+.env
+.env.*
 !.env.example
-*.tsbuildinfo
-reference/
-tmp/
-gnosis-source.zip
-output/
-GNOSIS/
-GNOSIS-GitHub.zip
-.vercel/
-.gnosis-mock-data/
-github-verification/
+
+# Editor directories and system files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
