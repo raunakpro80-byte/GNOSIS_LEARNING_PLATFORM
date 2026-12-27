@@ -162,6 +162,14 @@ const INITIAL_NOTES = [
   }
 ];
 
+// Remove unchanged legacy demos while preserving personal or edited entries.
+function removeLegacySamples(items, samples) {
+  if (!Array.isArray(items)) return [];
+  return items.filter(item => !samples.some(sample =>
+    Object.keys(sample).every(key => item?.[key] === sample[key])
+  ));
+}
+
 const DEFAULT_SUBJECTS = [
   { id: 'all', name: 'All Subjects' },
   { id: 'phy', name: 'Physics' },
@@ -236,18 +244,18 @@ export default function Dashboard({ onNavigate, user, onLogout, initialView = 'd
   const [folders, setFolders] = useState(() => {
     try {
       const s = localStorage.getItem('gnosis_folders_v3');
-      return s ? JSON.parse(s) : INITIAL_FOLDERS;
+      return removeLegacySamples(s ? JSON.parse(s) : [], INITIAL_FOLDERS);
     } catch {
-      return INITIAL_FOLDERS;
+      return [];
     }
   });
 
   const [notes, setNotes] = useState(() => {
     try {
       const s = localStorage.getItem('gnosis_notes_v3');
-      return s ? JSON.parse(s) : INITIAL_NOTES;
+      return removeLegacySamples(s ? JSON.parse(s) : [], INITIAL_NOTES);
     } catch {
-      return INITIAL_NOTES;
+      return [];
     }
   });
 
@@ -273,9 +281,9 @@ export default function Dashboard({ onNavigate, user, onLogout, initialView = 'd
         setCloudProfile({ uid: user.uid, name: snap.data()?.profile?.name });
 
         if (snap.exists() && snap.data().notes && snap.data().notes.length > 0) {
-          setNotes(snap.data().notes);
+          setNotes(removeLegacySamples(snap.data().notes, INITIAL_NOTES));
           if (snap.data().folders && snap.data().folders.length > 0) {
-            setFolders(snap.data().folders);
+            setFolders(removeLegacySamples(snap.data().folders, INITIAL_FOLDERS));
           }
         } else {
           // Initialize user document with rich preloaded folders & notes
