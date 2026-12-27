@@ -87,3 +87,26 @@
   [data-study-theme] select:focus-visible {outline:2px solid var(--menu-ring)!important;outline-offset:2px}
   [data-study-theme] select:disabled {cursor:default}
 }
+
+/* Shared mobile shell for every dashboard destination. */
+@media (max-width: 760px) {
+  .dashboard-shell { padding: 10px !important; }
+  .dashboard-shell > aside {
+    position: fixed !important; inset: 8px auto 8px 8px !important;
+    height: auto !important; min-height: 0 !important; max-height: calc(100dvh - 16px);
+    overflow-y: auto; z-index: 50; box-shadow: 0 0 0 100vw #13291c44;
+    max-width: calc(100vw - 48px);
+  }
+  .dashboard-shell > div { min-width: 0; width: 100%; }
+  .dashboard-header { flex-wrap: wrap; padding: 14px !important; gap: 12px !important; }
+  .dashboard-header .study-header-title { flex: 1 1 100%; gap: 10px; }
+  .dashboard-header h1 { font-size: 20px !important; flex-shrink: 1 !important; word-break: normal; overflow-wrap: normal; }
+  .dashboard-header > div:last-child { width: 100%; min-width: 0; justify-content: flex-end; }
+  .dashboard-header > div:last-child > div { flex: 1; min-width: 0; width: auto !important; }
+  .dashboard-header input { box-sizing: border-box; }
+  .notes-section-toolbar { flex-wrap: wrap; gap: 12px; }
+  .notes-section-toolbar h3 { flex-basis: 100%; }
+  .notes-section-toolbar .notes-toolbar-control { flex: 1; min-width: 0; }
+  .dashboard-shell .study-editor { padding: 20px 16px !important; -webkit-overflow-scrolling: touch; }
+}
+

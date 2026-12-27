@@ -185,7 +185,7 @@ export default function Dashboard({ onNavigate, user, onLogout, initialView = 'd
       const saved = localStorage.getItem('gnosis.dashboard.theme');
       if (saved) return saved === 'dark';
     } catch {}
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return false;
   });
   function switchTheme() {
     setDark(!dark);
@@ -479,7 +479,7 @@ export default function Dashboard({ onNavigate, user, onLogout, initialView = 'd
   }
 
   return (
-    <div data-study-theme={dark ? 'dark' : 'light'} className={activeView === 'ncert' ? 'ncert-dashboard' : activeView === 'quiz' ? 'quiz-dashboard' : activeView === 'dashboard' ? 'study-shell' : undefined} style={{
+    <div data-study-theme={dark ? 'dark' : 'light'} className={'dashboard-shell ' + (activeView === 'ncert' ? 'ncert-dashboard' : activeView === 'quiz' ? 'quiz-dashboard' : activeView === 'dashboard' ? 'study-shell' : '')} style={{
       backgroundColor: '#e9ede9', 
       width: '100vw',
       minHeight: '100vh',
@@ -594,7 +594,7 @@ export default function Dashboard({ onNavigate, user, onLogout, initialView = 'd
       }}>
         
         {/* UNIVERSAL TOP HEADER */}
-        <header style={{
+        <header className="dashboard-header" style={{
           backgroundColor: '#ffffff',
           borderRadius: '26px',
           border: '1px solid rgba(0,0,0,0.04)',
@@ -807,7 +807,7 @@ export default function Dashboard({ onNavigate, user, onLogout, initialView = 'd
               </div>
             ) : (
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+                <div className="notes-section-toolbar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
                   <h3 style={{ fontSize: '17px', fontWeight: 900, fontFamily: 'var(--font-heading)', color: '#18181b', margin: 0 }}>
                     {selectedSubject === 'all' ? 'All Subject Folders' : `${activeSubjectName} Folders`}
                   </h3>
@@ -1124,6 +1124,9 @@ export default function Dashboard({ onNavigate, user, onLogout, initialView = 'd
           padding: '20px'
         }}>
           <div className="study-editor" style={{
+            maxHeight: 'calc(100dvh - 40px)',
+            overflowY: 'auto',
+            overscrollBehavior: 'contain',
             width: '100%',
             maxWidth: '620px',
             backgroundColor: '#ffffff',
@@ -1417,6 +1420,9 @@ export default function Dashboard({ onNavigate, user, onLogout, initialView = 'd
           padding: '20px'
         }}>
           <div className="study-editor" style={{
+            maxHeight: 'calc(100dvh - 40px)',
+            overflowY: 'auto',
+            overscrollBehavior: 'contain',
             width: '100%',
             maxWidth: '440px',
             backgroundColor: '#ffffff',
